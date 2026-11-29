@@ -52,6 +52,8 @@ módulos en una landing, una web editorial o una tarea que no los requiere.
 | Dominio que emite facturas o calcula importes facturables                                  | `@doscientos/billing`                                                | Cobros aislados, presupuestos no emitidos o una UI sin facturación | [README](https://github.com/doscientos-es/billing#readme)                                                       |
 | Emisión de facturas españolas sujeta a VERI*FACTU                                          | `@doscientos/verifactu`                                              | Pagos, recibos no fiscales o facturación fuera de ese alcance      | [Guía de integración](https://github.com/doscientos-es/verifactu/blob/main/docs/INTEGRATION.es.md)              |
 | Publicar un paquete reutilizable con Trusted Publishing                                    | acción apropiada de Doscientos                                       | Aplicaciones consumidoras o CI sin publicación de paquetes         | README de la acción elegida                                                                                     |
+| Contratos, validación y rutas de archivos sin fijar proveedor | `@doscientos/files-core` | Persistencia de versiones ni permisos por sí solos | [Files Core](https://github.com/doscientos-es/files/tree/main/packages/files-core) |
+| Adaptar el contrato a Supabase Storage | `@doscientos/files-supabase` | Usarlo fuera de Supabase ni saltarse políticas de Storage | [Files Supabase](https://github.com/doscientos-es/files/tree/main/packages/files-supabase) |
 
 ## Límites que no se pueden relajar
 

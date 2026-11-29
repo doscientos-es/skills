@@ -36,6 +36,12 @@ autorizada. Un cambio local del paquete no significa que exista en npm ni en tod
   coherentes. No atribuir al componente la normalización del backend.
 - Añadir regresión al paquete y comprobar un consumidor afectado antes de publicar.
 
+## Archivos y documentos
+
+- Usa [Files Core](https://github.com/doscientos-es/files/tree/main/packages/files-core) para los tipos, validación y rutas comunes. Los contratos de versiones no crean tablas ni persisten versiones por sí solos.
+- Añade [Files Supabase](https://github.com/doscientos-es/files/tree/main/packages/files-supabase) solo cuando uses Supabase Storage. Pasa el cliente y bucket del proyecto. Comprueba desde servidor que el usuario puede acceder al objeto antes de emitir un enlace firmado para archivos privados y aplica las políticas de Storage correspondientes.
+- Conserva UI, metadatos de negocio y autorización en sus capas. No metas datos de servicio ni una clave privilegiada en el navegador. Consulta la [guía de publicación](https://github.com/doscientos-es/files/blob/main/RELEASING.md) y confirma que la versión esté en npm antes de instalar.
+
 ## Billing: recorrido de integración
 
 1. UI recoge y valida entrada; dominio compartido calcula la previsualización.

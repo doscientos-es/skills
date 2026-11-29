@@ -165,6 +165,8 @@ facturación, VERI*FACTU y acciones, y enlaza a la documentación canónica de c
 módulo. Los contratos y recetas permanecen junto al código del módulo para evitar
 duplicación y divergencias.
 
+Para archivos, [Doscientos Files](https://github.com/doscientos-es/files) mantiene dos paquetes: `@doscientos/files-core` para contratos y validación, y `@doscientos/files-supabase` para Supabase Storage. La UI sigue en `@doscientos/ui`. Verifica la versión publicada antes de añadirlos a un proyecto.
+
 ## Manual técnico para proyectos operativos
 
 Punto de entrada: [`operational-react-supabase`](./skills/operational-react-supabase/SKILL.md).
@@ -173,7 +175,7 @@ Sus referencias se distribuyen dentro de la propia skill, también al instalar c
 - [Elegir stack](./skills/operational-react-supabase/references/stack-decision.md): Router frente a Start/Node, runtime y requisitos del piloto.
 - [Pipeline de entrega](./skills/operational-react-supabase/references/delivery-pipeline.md): alcance → base → vertical → seguridad → integración → entrega, con evidencia por fase.
 - [Patrones de implementación](./skills/operational-react-supabase/references/implementation-patterns.md): archivos, loaders/Query, server functions, auth/RLS, caché y errores.
-- [Reutilizar módulos](./skills/operational-react-supabase/references/reusable-modules.md): UI/billing/fiscalidad, responsabilidades y pruebas de adaptadores.
+- [Reutilizar módulos](./skills/operational-react-supabase/references/reusable-modules.md): UI, archivos, billing y fiscalidad, responsabilidades y pruebas de adaptadores.
 - [Quality y pre-commit](./skills/operational-react-supabase/references/quality-gates.md): `pnpm quality` para agentes/CI, hook rápido de solo lectura y activación explícita por clon.
 
 `docs/` conserva enlaces para humanos, no otra versión de las reglas. No confundir
