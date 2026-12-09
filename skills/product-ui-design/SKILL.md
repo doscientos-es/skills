@@ -1,6 +1,6 @@
 ---
 name: product-ui-design
-description: "Criterios de diseño UI/UX senior para aplicaciones de producto y demos (CRM, paneles, gestión operativa): densidad, jerarquía, tablas, pestañas, estados, feedback y asistentes. Usar al crear o revisar cualquier pantalla de producto, antes de añadir tarjetas o componentes nuevos."
+description: 'Criterios de diseño UI/UX senior para aplicaciones de producto y demos (CRM, paneles, gestión operativa): densidad, jerarquía, tablas, pestañas, estados, feedback y asistentes. Usar al crear o revisar cualquier pantalla de producto, antes de añadir tarjetas o componentes nuevos.'
 ---
 
 # Diseño de producto SaaS senior
@@ -22,6 +22,7 @@ primitivos; no los recrees.
 4. **Una acción principal por pantalla**, visible en la cabecera.
 5. **Todo estado se diseña:** vacío, carga, error, éxito y sin resultados.
 6. **Lo clicable lo parece:** cursor, hover y foco visibles.
+7. **Sin eyebrows, nunca:** no añadas eyebrows/overlines ni rótulos decorativos encima de títulos de página o sección. Empieza directamente por un título claro; conserva solo las etiquetas que aporten información funcional, como estados o importes.
 
 ## Tokens y escala
 

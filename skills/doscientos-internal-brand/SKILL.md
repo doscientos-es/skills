@@ -1,6 +1,6 @@
 ---
 name: doscientos-internal-brand
-description: "Marca interna de Doscientos: tokens de color, tipografía, radios, logo y aplicación con Tailwind CSS v4. Usar solo en productos, webs corporativas o herramientas cuya marca sea Doscientos."
+description: 'Marca interna de Doscientos: tokens de color, tipografía, radios, logo y aplicación con Tailwind CSS v4. Usar solo en productos, webs corporativas o herramientas cuya marca sea Doscientos.'
 ---
 
 # Marca interna de Doscientos
@@ -13,18 +13,18 @@ No la apliques a proyectos de clientes que tengan una marca propia. Para esos ca
 
 ## Tokens de color
 
-| Token | Valor | Uso |
-| --- | --- | --- |
-| `--primary` | `#2a4227` | Verde oscuro corporativo. Color principal de marca. |
-| `--primary-foreground` | `#ffffff` | Texto blanco sobre `primary`. |
-| `--accent` | `#bdff7b` | Lime de marca para badges, destacados y CTAs secundarios. |
-| `--accent-foreground` | `#1a2e18` | Texto oscuro sobre `accent`. |
-| `--background` | `#fafafa` | Fondo base de la aplicación. |
-| `--foreground` | `#171717` | Texto principal. |
-| `--destructive` | `#ef4444` | Estados de error o acciones destructivas. |
-| `--success` | `#16a34a` | Estados de éxito. |
-| `--warning` | `#ca8a04` | Estados de advertencia. |
-| `--info` | `#2563eb` | Estados informativos. |
+| Token                  | Valor     | Uso                                                       |
+| ---------------------- | --------- | --------------------------------------------------------- |
+| `--primary`            | `#2a4227` | Verde oscuro corporativo. Color principal de marca.       |
+| `--primary-foreground` | `#ffffff` | Texto blanco sobre `primary`.                             |
+| `--accent`             | `#bdff7b` | Lime de marca para badges, destacados y CTAs secundarios. |
+| `--accent-foreground`  | `#1a2e18` | Texto oscuro sobre `accent`.                              |
+| `--background`         | `#fafafa` | Fondo base de la aplicación.                              |
+| `--foreground`         | `#171717` | Texto principal.                                          |
+| `--destructive`        | `#ef4444` | Estados de error o acciones destructivas.                 |
+| `--success`            | `#16a34a` | Estados de éxito.                                         |
+| `--warning`            | `#ca8a04` | Estados de advertencia.                                   |
+| `--info`               | `#2563eb` | Estados informativos.                                     |
 
 ## Tipografía y radios
 
@@ -87,6 +87,7 @@ Para un proyecto nuevo de Doscientos con Tailwind v4, incorpora estos tokens en 
 - Mantén contraste, foco visible y estados hover, active, disabled y loading accesibles.
 - No comuniques estados solo mediante color: acompáñalos de texto, icono o ambos.
 - Respeta la preferencia de movimiento reducido y no introduzcas animaciones de marca innecesarias.
+- En interfaces, no uses eyebrows/overlines ni rótulos decorativos encima de títulos, nunca. Empieza directamente por un título claro y conserva solo etiquetas con información funcional, como estados o importes.
 - Valida el resultado en vista móvil y escritorio, y comprueba los principales contrastes antes de considerar el trabajo terminado.
 
 ## Primera respuesta esperada
