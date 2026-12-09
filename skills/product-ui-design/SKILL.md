@@ -1,6 +1,6 @@
 ---
 name: product-ui-design
-description: 'Criterios de diseño UI/UX senior para aplicaciones de producto y demos (CRM, paneles, gestión operativa): densidad, jerarquía, tablas, pestañas, estados, feedback y asistentes. Usar al crear o revisar cualquier pantalla de producto, antes de añadir tarjetas o componentes nuevos.'
+description: 'Diseña y revisa interfaces de CRM, backoffice, portales y demos operativas: navegación móvil, fichas, tablas con columnas configurables, pestañas, estados y formularios. No aplica a landings editoriales ni define la marca o el stack.'
 ---
 
 # Diseño de producto SaaS senior
@@ -13,6 +13,12 @@ Esta skill define **cómo se ve y se comporta** la interfaz. No define marca: lo
 colores, logos y fuentes vienen de `brand-implementation` o
 `doscientos-internal-brand`. Si existe `@doscientos/ui`, úsalo para los
 primitivos; no los recrees.
+
+## Referencias según la tarea
+
+- Para listas, filtros, selección de columnas o filas: [tablas operativas](./references/tables.md).
+- Para navegación, fichas, búsqueda o elegir diálogo/panel/página: [navegación y detalle](./references/navigation-and-details.md).
+- Si también cambian el stack, rutas o datos, aplica las instrucciones técnicas del proyecto además de esta skill.
 
 ## Principios
 
@@ -36,20 +42,20 @@ primitivos; no los recrees.
 ## Estructura de pantalla
 
 - **Cabecera de página:** título, descripción corta y acciones a la derecha (botón principal + secundarios). No pongas una fila entera de botones grandes bajo el título.
-- **Navegación lateral** agrupada, con el elemento activo claro y selector de contexto/rol arriba. En móvil, barra inferior con iconos finos.
+- **Navegación:** deja claro el destino activo y el contexto. Si hay barra inferior en móvil, mantenla corta y con etiquetas. No inventes grupos, selectores o módulos para llenar espacio.
 - **Migas de pan** cuando haya más de un nivel.
-- **Contenedores:** una sola superficie con filas separadas por líneas (`divide-y`) en lugar de una tarjeta por elemento. Usa `overflow-hidden` para que el hover respete las esquinas.
+- **Contenedores:** una sola superficie con filas separadas por líneas (`divide-y`) en lugar de una tarjeta por elemento. No recortes el foco ni menús de fila para redondear las esquinas.
 - Evita anidar tarjetas dentro de tarjetas.
 
 ## Componentes
 
-- **Listas y tablas:** fila de cabecera (solo en pantallas anchas), filas con hover, columnas alineadas, acción de fila discreta. Una lista de cuadrícula de tarjetas solo si el contenido es visual (imágenes).
-- **Pestañas:** subrayado o segmentado sutil, con contador (`Todos 12`). Sustituyen a grupos de botones de filtro.
+- **Listas y tablas:** identificador legible primero, acciones de fila separadas y ajustes globales a la derecha. Si se sigue mostrando una tabla semántica en móvil, conserva sus cabeceras; no uses tarjetas como sustituto de una tabla que se usa para comparar.
+- **Pestañas:** compactas, con estado activo visible. Solo para vistas relacionadas; añade un contador si ayuda y representa datos disponibles. Mantén filtros combinables fuera de las pestañas.
 - **Badges de estado:** punto de color + texto. Nunca solo color (accesibilidad).
 - **Barras de nivel** (stock, progreso) finas, con valor numérico al lado.
 - **Formularios:** etiqueta encima, controles compactos, ayuda en `text-xs`, error en texto con icono junto al campo.
 - **Selector de cantidad** `− n +` en la fila, con límites y mensaje de por qué no se puede pasar.
-- **Buscador** con icono; en listas largas, atajo `/` para enfocarlo cuando aporte.
+- **Acciones solo de icono:** usa `IconButton` de Doscientos con nombre accesible y tooltip. Las acciones principales conservan texto.
 
 ## Asistentes (wizards) de varios pasos
 
@@ -73,11 +79,11 @@ primitivos; no los recrees.
 - Objetivos táctiles de al menos 40 px en móvil, aunque el control se vea compacto.
 - Respeta `prefers-reduced-motion`. Animaciones de entrada breves (≤200 ms) y sin desplazamiento grande.
 - Hover no puede ser la única forma de descubrir una acción.
-- Revisa en 375 px y en escritorio antes de dar la pantalla por terminada.
+- Revisa en 320–375 px y en escritorio antes de dar la pantalla por terminada.
 
 ## Contenido
 
-- Español neutro, frases cortas, verbos de acción en botones («Guardar albarán», no «Aceptar»).
+- Respeta el idioma del producto. Frases cortas y verbos de acción en botones («Guardar albarán», no «Aceptar»).
 - Números, moneda y fechas con `Intl` en la configuración regional del usuario.
 - Datos semilla de demo realistas y coherentes; sin KPIs inventados que no apoyen el flujo.
 
@@ -85,15 +91,14 @@ primitivos; no los recrees.
 
 - [ ] Cabecera con título, descripción y acción principal.
 - [ ] Sin tarjetas por elemento ni tarjetas anidadas; sin sombras en contenedores.
-- [ ] Listas como filas con hover; pestañas con contador.
+- [ ] Filas escaneables, acciones alcanzables y pestañas activas claras.
 - [ ] Estados vacío, sin resultados, carga y error diseñados, con acción.
 - [ ] Badges con punto y texto; nada comunicado solo por color.
-- [ ] Toast tras cada acción que cambia datos.
+- [ ] Resultado y error visibles; feedback junto a la acción si evita ambigüedad.
 - [ ] Asistentes con pasos clicables que lo parecen y vista previa en vivo.
 - [ ] Foco visible, contraste AA y revisión móvil/escritorio.
 - [ ] `typecheck`, lint, tests y build del proyecto ejecutados.
 
-## Primera respuesta esperada
+## Entrega
 
-Antes de rediseñar, indica qué pantallas se revisarán, qué patrones de esta guía
-ya se cumplen y cuáles no, y qué primitivos de `@doscientos/ui` se reutilizarán.
+Indica qué patrón se aplicó, qué probaste en móvil y escritorio y qué queda pendiente. Si cambias navegación o tablas, prueba que puedes volver a la lista sin perder su estado.
