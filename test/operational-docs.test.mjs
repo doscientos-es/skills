@@ -96,6 +96,15 @@ test('human docs and related skill entrypoints have existing repository-local li
   }
 })
 
+test('documented install presets use space-separated skills and agent names', async () => {
+  const readme = await read(join(repository, 'README.md'))
+  const presets = readme.split('\n').filter((line) => line.startsWith('pnpm dlx skills add '))
+  assert.ok(presets.length > 0)
+  for (const preset of presets) {
+    assert.match(preset, /--skill [a-z0-9-]+(?: [a-z0-9-]+)* --agent augment codex --copy --yes$/)
+  }
+})
+
 test('every lead-demo installation preset includes the operational guidance', async () => {
   const readme = await read(join(repository, 'README.md'))
   const presets = readme.split('\n').filter((line) =>
@@ -103,7 +112,7 @@ test('every lead-demo installation preset includes the operational guidance', as
   )
   assert.ok(presets.length > 0, 'expected a documented demo installation preset')
   for (const preset of presets) {
-    const names = preset.match(/--skill ([^ ]+)/)?.[1].split(',') ?? []
+    const names = preset.match(/--skill (.+?) --agent/)?.[1].split(/\s+/) ?? []
     for (const name of ['technical-details', 'doscientos-ecosystem', 'operational-react-supabase']) {
       assert.ok(names.includes(name), `demo preset must include ${name}`)
     }

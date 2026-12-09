@@ -37,7 +37,7 @@ la base técnica y el catálogo de ecosistema.
 Desde la raíz del repositorio en el que vayas a trabajar:
 
 ```bash
-pnpm dlx skills add doscientos-es/skills --skill technical-details,doscientos-ecosystem --agent augment,codex --copy --yes
+pnpm dlx skills add doscientos-es/skills --skill technical-details doscientos-ecosystem --agent augment codex --copy --yes
 ```
 
 El comando copia las skills en la ubicación reconocida por los agentes para ese
@@ -48,13 +48,13 @@ elimines ese directorio: forma parte de la configuración versionada del proyect
 Para un proyecto de cliente con una identidad visual aprobada:
 
 ```bash
-pnpm dlx skills add doscientos-es/skills --skill technical-details,doscientos-ecosystem,brand-implementation --agent augment,codex --copy --yes
+pnpm dlx skills add doscientos-es/skills --skill technical-details doscientos-ecosystem brand-implementation --agent augment codex --copy --yes
 ```
 
 Para un CRM, portal autenticado, facturación o demo operativa con Supabase:
 
 ```bash
-pnpm dlx skills add doscientos-es/skills --skill technical-details,doscientos-ecosystem,operational-react-supabase --agent augment,codex --copy --yes
+pnpm dlx skills add doscientos-es/skills --skill technical-details doscientos-ecosystem operational-react-supabase --agent augment codex --copy --yes
 ```
 
 Si la decisión es SPA Vite/Router, genera primero el repositorio y después instala
@@ -75,7 +75,7 @@ es un piloto que necesita aprobación y validación, no un flag alternativo del 
 Para ese mismo tipo de aplicación de cliente con una identidad visual aprobada:
 
 ```bash
-pnpm dlx skills add doscientos-es/skills --skill technical-details,doscientos-ecosystem,operational-react-supabase,brand-implementation --agent augment,codex --copy --yes
+pnpm dlx skills add doscientos-es/skills --skill technical-details doscientos-ecosystem operational-react-supabase brand-implementation --agent augment codex --copy --yes
 ```
 
 Para añadir [los criterios de diseño de producto](./skills/product-ui-design/SKILL.md)
@@ -83,19 +83,19 @@ a cualquiera de los presets anteriores: navegación móvil, fichas, tablas con s
 de columnas, pestañas y estados de pantalla.
 
 ```bash
-pnpm dlx skills add doscientos-es/skills --skill product-ui-design --agent augment,codex --copy --yes
+pnpm dlx skills add doscientos-es/skills --skill product-ui-design --agent augment codex --copy --yes
 ```
 
 Para un producto, web o herramienta interna de Doscientos:
 
 ```bash
-pnpm dlx skills add doscientos-es/skills --skill technical-details,doscientos-ecosystem,doscientos-internal-brand --agent augment,codex --copy --yes
+pnpm dlx skills add doscientos-es/skills --skill technical-details doscientos-ecosystem doscientos-internal-brand --agent augment codex --copy --yes
 ```
 
 Para generar una demo comercial escalable desde el contexto de un lead del MCP:
 
 ```bash
-pnpm dlx skills add doscientos-es/skills --skill technical-details,doscientos-ecosystem,operational-react-supabase,lead-demo-generation --agent augment,codex --copy --yes
+pnpm dlx skills add doscientos-es/skills --skill technical-details doscientos-ecosystem operational-react-supabase lead-demo-generation --agent augment codex --copy --yes
 ```
 
 | Tipo de repositorio                               | Preset que se ejecuta                                       |
@@ -118,7 +118,7 @@ Desde la raíz de un repositorio nuevo o del repositorio de la iniciativa, insta
 una sola vez el preset de demo:
 
 ```bash
-pnpm dlx skills add doscientos-es/skills --skill technical-details,doscientos-ecosystem,operational-react-supabase,lead-demo-generation --agent augment,codex --copy --yes
+pnpm dlx skills add doscientos-es/skills --skill technical-details doscientos-ecosystem operational-react-supabase lead-demo-generation --agent augment codex --copy --yes
 ```
 
 Revisa y commitea los archivos creados. Después, abre el agente en esa misma raíz
