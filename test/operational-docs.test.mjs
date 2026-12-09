@@ -54,6 +54,27 @@ test('operational skill exposes every canonical guide inside its copyable direct
   }
 })
 
+test('product UI references remain reachable when the skill is copied alone', async () => {
+  const productSkill = join(repository, 'skills', 'product-ui-design')
+  const entrypoint = join(productSkill, 'SKILL.md')
+  const links = localLinks(await read(entrypoint))
+  const files = [entrypoint]
+  const entries = await readdir(join(productSkill, 'references'), { withFileTypes: true })
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith('.md')) continue
+    const href = `./references/${entry.name}`
+    assert.ok(links.includes(href), `SKILL.md must route readers to ${href}`)
+    files.push(join(productSkill, href))
+  }
+  for (const file of files) {
+    for (const href of localLinks(await read(file))) {
+      const target = resolve(dirname(file), href)
+      assert.ok(staysInside(productSkill, target), `${relative(productSkill, file)} escapes skill: ${href}`)
+      await access(target)
+    }
+  }
+})
+
 test('human docs and related skill entrypoints have existing repository-local links', async () => {
   const files = [
     'README.md',

@@ -78,8 +78,9 @@ Para ese mismo tipo de aplicación de cliente con una identidad visual aprobada:
 pnpm dlx skills add doscientos-es/skills --skill technical-details,doscientos-ecosystem,operational-react-supabase,brand-implementation --agent augment,codex --copy --yes
 ```
 
-Para añadir los criterios de diseño de producto (densidad, tablas, pestañas,
-estados vacíos, avisos, asistentes) a cualquiera de los presets anteriores:
+Para añadir [los criterios de diseño de producto](./skills/product-ui-design/SKILL.md)
+a cualquiera de los presets anteriores: navegación móvil, fichas, tablas con selector
+de columnas, pestañas y estados de pantalla.
 
 ```bash
 pnpm dlx skills add doscientos-es/skills --skill product-ui-design --agent augment,codex --copy --yes
