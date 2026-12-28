@@ -6,18 +6,9 @@ No es una plantilla de proyecto y no incorpora código ni historial Git al repos
 
 ## Modelo de distribución
 
-Para mantener novedades públicas o internas hay una skill independiente,
-[`changelog`](./skills/product-changelog/SKILL.md), que usa el CLI
-incremental y un contrato Markdown → JSON. Se instala por repositorio igual que
-las otras skills. `CHANGELOG.md` y el JSON se versionan juntos; cada frontend
-importa el JSON y lo presenta con su propio diseño. La primera adopción requiere
-elegir explícitamente el commit base; después basta pedir «actualiza el
-changelog de <producto>». No equivale a una publicación automática.
+Las [Novedades de producto](./skills/product-changelog/SKILL.md) son editoriales: se actualizan a petición del equipo, verificando los despliegues y explicando el valor al usuario. La skill incluye una vista React reutilizable, indicador de lectura local por usuario y validador para texto y capturas. No requiere pipeline de IA, tablas ni nuevos servicios.
 
-La skill se copia al repositorio y el paquete `@doscientos/changelog` se instala
-como dependencia de desarrollo. El CLI se mantiene y publica desde
-[doscientos-es/changelog](https://github.com/doscientos-es/changelog), donde
-están su instalación, uso y proceso de publicación.
+El changelog técnico existente se conserva separado. El CLI `@doscientos/changelog` se mantiene en [doscientos-es/changelog](https://github.com/doscientos-es/changelog).
 
 Las skills se distribuyen **por repositorio**, no por ordenador:
 
