@@ -22,7 +22,7 @@ origen antes de integrarlos.
 
 Úsala antes de crear un proyecto y cuando el alcance nuevo incluya interfaz de
 producto React, instalación PWA, facturación, emisión fiscal española,
-estándares de proyecto o publicación de un paquete. No la uses para imponer
+estándares de proyecto, interacción de agentes mediante WebMCP o publicación de un paquete. No la uses para imponer
 módulos en una landing, una web editorial o una tarea que no los requiere.
 
 ## Proceso obligatorio
@@ -51,6 +51,7 @@ módulos en una landing, una web editorial o una tarea que no los requiere.
 | Aplicación de uso recurrente que aporte valor instalable o funciones offline               | `@doscientos/pwa`                                                    | Landing, blog o app sin necesidad PWA validada                     | [README](https://github.com/doscientos-es/pwa#readme)                                                           |
 | Dominio que emite facturas o calcula importes facturables                                  | `@doscientos/billing`                                                | Cobros aislados, presupuestos no emitidos o una UI sin facturación | [README](https://github.com/doscientos-es/billing#readme)                                                       |
 | Emisión de facturas españolas sujeta a VERI*FACTU                                          | `@doscientos/verifactu`                                              | Pagos, recibos no fiscales o facturación fuera de ese alcance      | [Guía de integración](https://github.com/doscientos-es/verifactu/blob/main/docs/INTEGRATION.es.md)              |
+| Agentes necesitan interactuar con una aplicación React abierta (navegación, formularios, filtros) | Evaluar piloto `@doscientos/webmcp` (experimental, no publicado; smoke nativo con fixtures superado; pendiente de aceptación con agente real) | Backend MCP, UI automática, polyfills, escrituras o adopción general | [Piloto Backoffice](https://github.com/doscientos-es/backoffice/blob/feat/webmcp-pilot/docs/webmcp-pilot.md) y [Google Chrome Labs](https://github.com/GoogleChromeLabs/use-webmcp-tool) |
 | Publicar un paquete reutilizable con Trusted Publishing                                    | acción apropiada de Doscientos                                       | Aplicaciones consumidoras o CI sin publicación de paquetes         | README de la acción elegida                                                                                     |
 | Contratos, validación y rutas de archivos sin fijar proveedor | `@doscientos/files-core` | Persistencia de versiones ni permisos por sí solos | [Files Core](https://github.com/doscientos-es/files/tree/main/packages/files-core) |
 | Adaptar el contrato a Supabase Storage | `@doscientos/files-supabase` | Usarlo fuera de Supabase ni saltarse políticas de Storage | [Files Supabase](https://github.com/doscientos-es/files/tree/main/packages/files-supabase) |
@@ -59,6 +60,7 @@ módulos en una landing, una web editorial o una tarea que no los requiere.
 
 - **UI:** usa el paquete como primitivas; las rutas, datos, APIs, entidades y
   variaciones exclusivas del producto pertenecen a la aplicación.
+- **WebMCP:** mantener el protocolo en el hook de Google y la lógica de dominio en el frontend/backend del proyecto. El candidato de Doscientos es un wrapper React/Zod, no una implementación del protocolo ni parte de `@doscientos/ui`. No sustituye MCP de servidor. Activación opt-in; confirmar herramienta y navegador soportados, permisos/RLS/identidad en cada llamada, esquemas acotados, cancelación, no devolver datos sensibles, denegar escrituras por defecto y requerir confirmación humana fuera del agente para efectos relevantes. Registrar evidencia real antes de adoptar.
 - **Versiones:** consulta exports/tipos del paquete instalado. Una API documentada en
   main puede no estar publicada ni presente en el cliente. No copiar código para simularla.
 - **PWA:** cada aplicación posee manifest, iconos, service worker y política de

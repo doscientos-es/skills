@@ -99,6 +99,12 @@ Antes de crear un componente, consulta `@doscientos/ui` y Storybook.
 - Usa estado local para UI efímera. No dupliques respuestas de Query en stores globales.
 - Para formularios complejos, valida en cliente y en servidor con esquemas compartidos o equivalentes. Muestra errores accesibles junto al campo; no aceptar totales/tenant/roles de UI como autoridad.
 
+## Agentes de navegador (WebMCP, piloto experimental)
+
+Evalúa el candidato en `doscientos-ecosystem` solo si el usuario necesita operar la UI desde un agente. Reutiliza rutas, filtros y acciones autorizadas; no expongas componentes genéricos, CRUD automático ni nuevas rutas privadas. Declara herramientas con entrada estricta (Zod), verifica sesión/rol/tenant/MFA en el servidor en cada ejecución y conserva RLS. Mantén el feature flag desactivado por defecto. Empieza con lectura/navegación, usa fixtures ficticias y valida logout, permisos, entradas inválidas, cancelación, registro y limpieza. No ejecutar escrituras sensibles sin confirmación humana y auditoría del dominio.
+
+Antes de extender un piloto, mide número de acciones completadas, pasos y tiempo comparados con UI sin herramientas, p50/p95, fallos y tamaño añadido. Separa benchmark local, registro simulado, navegador nativo y agente real. No contabilices estimaciones como mediciones; no promuevas ni publiques el paquete sin prueba nativa, validación con agente real y autorización.
+
 ## Demos reproducibles
 
 Toda demo debe poder mostrar los mismos escenarios sin depender de datos de producción:
